@@ -1,0 +1,3 @@
+# Only third-party dependency: PDF text, geometry and font signal.
+# Verified with python 3.12 and pymupdf 2.2.
+pymupdf>=1.24

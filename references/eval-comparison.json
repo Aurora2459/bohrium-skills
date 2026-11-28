@@ -1,0 +1,402 @@
+{
+  "summary": {
+    "papers": 3,
+    "compared": 3,
+    "baseline_mean": 0.0845,
+    "skill_mean": 0.885,
+    "mean_delta": 0.8005,
+    "per_part": {
+      "alignment": {
+        "baseline_mean": 0.4224,
+        "skill_mean": 0.9228
+      },
+      "fields": {
+        "baseline_mean": 0.0,
+        "skill_mean": 1.0
+      },
+      "slots": {
+        "baseline_mean": 0.0,
+        "skill_mean": 0.502
+      },
+      "traceability": {
+        "baseline_mean": 0.0,
+        "skill_mean": 1.0
+      },
+      "usable": {
+        "baseline_mean": 0.0,
+        "skill_mean": 1.0
+      }
+    },
+    "alignment_basis": {
+      "pdf_toc": 2,
+      "detected_headings": 1,
+      "note": "pdf_toc means the paper's own bookmarks were the ground truth; detected_headings means the score is a self-check"
+    }
+  },
+  "rows": [
+    {
+      "paper": "attention",
+      "pdf": "corpus/attention.pdf",
+      "baseline": {
+        "seconds": 0.37,
+        "score": {
+          "parts": {
+            "alignment": {
+              "metric": "section_overlap",
+              "score": 0.4482,
+              "basis": "pdf_toc",
+              "independent": true,
+              "paper_sections": 22,
+              "notes_sections": 5,
+              "coverage": 0.1364,
+              "precision": 0.6,
+              "order_monotonic": 1.0,
+              "detail": "3/22 paper sections present, 3/5 note sections map to a paper heading"
+            },
+            "fields": {
+              "metric": "field_coverage",
+              "score": 0.0,
+              "present": [],
+              "missing": [
+                "research_question",
+                "data",
+                "method",
+                "findings",
+                "limitations"
+              ],
+              "detail": "0/5 required fields quoted from the paper"
+            },
+            "slots": {
+              "metric": "slot_fill",
+              "score": 0.0,
+              "filled": 0,
+              "total": 20,
+              "detail": "0/20 purpose/method/result/conclusion slots carry a quoted sentence"
+            },
+            "traceability": {
+              "metric": "anchor_resolution",
+              "score": 0.0,
+              "resolved": 0,
+              "total": 0,
+              "detail": "no anchors at all: no claim in these notes can be re-checked"
+            },
+            "usable": {
+              "metric": "reuse_readiness",
+              "score": 0.0,
+              "stable_anchor_ids": false,
+              "labelled_points": false,
+              "field_table": false,
+              "points_anchored": 0,
+              "total_points": 0,
+              "detail": "ids stable, points labelled and anchored, field table present"
+            }
+          },
+          "overall": 0.0896
+        }
+      },
+      "skill": {
+        "seconds": 0.91,
+        "score": {
+          "parts": {
+            "alignment": {
+              "metric": "section_overlap",
+              "score": 0.975,
+              "basis": "pdf_toc",
+              "independent": true,
+              "paper_sections": 22,
+              "notes_sections": 24,
+              "coverage": 1.0,
+              "precision": 0.9167,
+              "order_monotonic": 1.0,
+              "detail": "22/22 paper sections present, 22/24 note sections map to a paper heading"
+            },
+            "fields": {
+              "metric": "field_coverage",
+              "score": 1.0,
+              "present": [
+                "research_question",
+                "data",
+                "method",
+                "findings",
+                "limitations"
+              ],
+              "missing": [],
+              "detail": "5/5 required fields quoted from the paper"
+            },
+            "slots": {
+              "metric": "slot_fill",
+              "score": 0.4674,
+              "filled": 43,
+              "total": 92,
+              "detail": "43/92 purpose/method/result/conclusion slots carry a quoted sentence"
+            },
+            "traceability": {
+              "metric": "anchor_resolution",
+              "score": 1.0,
+              "resolved": 97,
+              "with_page": 97,
+              "with_exact_lines": 97,
+              "total": 97,
+              "detail": "97/97 quotes found verbatim; 97/97 also land on the claimed page inside the claimed lines"
+            },
+            "usable": {
+              "metric": "reuse_readiness",
+              "score": 1.0,
+              "stable_anchor_ids": true,
+              "labelled_points": true,
+              "field_table": true,
+              "points_anchored": 41,
+              "total_points": 41,
+              "detail": "ids stable, points labelled and anchored, field table present"
+            }
+          },
+          "overall": 0.8885
+        }
+      },
+      "delta": 0.7989
+    },
+    {
+      "paper": "richhf",
+      "pdf": "corpus/richhf.pdf",
+      "baseline": {
+        "seconds": 1.13,
+        "score": {
+          "parts": {
+            "alignment": {
+              "metric": "section_overlap",
+              "score": 0.36,
+              "basis": "pdf_toc",
+              "independent": true,
+              "paper_sections": 25,
+              "notes_sections": 5,
+              "coverage": 0.08,
+              "precision": 0.4,
+              "order_monotonic": 1.0,
+              "detail": "2/25 paper sections present, 2/5 note sections map to a paper heading"
+            },
+            "fields": {
+              "metric": "field_coverage",
+              "score": 0.0,
+              "present": [],
+              "missing": [
+                "research_question",
+                "data",
+                "method",
+                "findings",
+                "limitations"
+              ],
+              "detail": "0/5 required fields quoted from the paper"
+            },
+            "slots": {
+              "metric": "slot_fill",
+              "score": 0.0,
+              "filled": 0,
+              "total": 20,
+              "detail": "0/20 purpose/method/result/conclusion slots carry a quoted sentence"
+            },
+            "traceability": {
+              "metric": "anchor_resolution",
+              "score": 0.0,
+              "resolved": 0,
+              "total": 0,
+              "detail": "no anchors at all: no claim in these notes can be re-checked"
+            },
+            "usable": {
+              "metric": "reuse_readiness",
+              "score": 0.0,
+              "stable_anchor_ids": false,
+              "labelled_points": false,
+              "field_table": false,
+              "points_anchored": 0,
+              "total_points": 0,
+              "detail": "ids stable, points labelled and anchored, field table present"
+            }
+          },
+          "overall": 0.072
+        }
+      },
+      "skill": {
+        "seconds": 2.41,
+        "score": {
+          "parts": {
+            "alignment": {
+              "metric": "section_overlap",
+              "score": 0.8084,
+              "basis": "pdf_toc",
+              "independent": true,
+              "paper_sections": 25,
+              "notes_sections": 19,
+              "coverage": 0.68,
+              "precision": 0.8947,
+              "order_monotonic": 1.0,
+              "detail": "17/25 paper sections present, 17/19 note sections map to a paper heading"
+            },
+            "fields": {
+              "metric": "field_coverage",
+              "score": 1.0,
+              "present": [
+                "research_question",
+                "data",
+                "method",
+                "findings",
+                "limitations"
+              ],
+              "missing": [],
+              "detail": "5/5 required fields quoted from the paper"
+            },
+            "slots": {
+              "metric": "slot_fill",
+              "score": 0.4861,
+              "filled": 35,
+              "total": 72,
+              "detail": "35/72 purpose/method/result/conclusion slots carry a quoted sentence"
+            },
+            "traceability": {
+              "metric": "anchor_resolution",
+              "score": 1.0,
+              "resolved": 81,
+              "with_page": 81,
+              "with_exact_lines": 81,
+              "total": 81,
+              "detail": "81/81 quotes found verbatim; 81/81 also land on the claimed page inside the claimed lines"
+            },
+            "usable": {
+              "metric": "reuse_readiness",
+              "score": 1.0,
+              "stable_anchor_ids": true,
+              "labelled_points": true,
+              "field_table": true,
+              "points_anchored": 31,
+              "total_points": 31,
+              "detail": "ids stable, points labelled and anchored, field table present"
+            }
+          },
+          "overall": 0.8589
+        }
+      },
+      "delta": 0.7869
+    },
+    {
+      "paper": "bert",
+      "pdf": "corpus/bert.pdf",
+      "baseline": {
+        "seconds": 0.12,
+        "score": {
+          "parts": {
+            "alignment": {
+              "metric": "section_overlap",
+              "score": 0.4589,
+              "basis": "detected_headings",
+              "independent": false,
+              "paper_sections": 19,
+              "notes_sections": 5,
+              "coverage": 0.1579,
+              "precision": 0.6,
+              "order_monotonic": 1.0,
+              "detail": "3/19 paper sections present, 3/5 note sections map to a paper heading [self-check: the paper embedded no bookmark tree, so this compares the notes with our own heading detection]"
+            },
+            "fields": {
+              "metric": "field_coverage",
+              "score": 0.0,
+              "present": [],
+              "missing": [
+                "research_question",
+                "data",
+                "method",
+                "findings",
+                "limitations"
+              ],
+              "detail": "0/5 required fields quoted from the paper"
+            },
+            "slots": {
+              "metric": "slot_fill",
+              "score": 0.0,
+              "filled": 0,
+              "total": 20,
+              "detail": "0/20 purpose/method/result/conclusion slots carry a quoted sentence"
+            },
+            "traceability": {
+              "metric": "anchor_resolution",
+              "score": 0.0,
+              "resolved": 0,
+              "total": 0,
+              "detail": "no anchors at all: no claim in these notes can be re-checked"
+            },
+            "usable": {
+              "metric": "reuse_readiness",
+              "score": 0.0,
+              "stable_anchor_ids": false,
+              "labelled_points": false,
+              "field_table": false,
+              "points_anchored": 0,
+              "total_points": 0,
+              "detail": "ids stable, points labelled and anchored, field table present"
+            }
+          },
+          "overall": 0.0918
+        }
+      },
+      "skill": {
+        "seconds": 0.53,
+        "score": {
+          "parts": {
+            "alignment": {
+              "metric": "section_overlap",
+              "score": 0.985,
+              "basis": "detected_headings",
+              "independent": false,
+              "paper_sections": 19,
+              "notes_sections": 20,
+              "coverage": 1.0,
+              "precision": 0.95,
+              "order_monotonic": 1.0,
+              "detail": "19/19 paper sections present, 19/20 note sections map to a paper heading [self-check: the paper embedded no bookmark tree, so this compares the notes with our own heading detection]"
+            },
+            "fields": {
+              "metric": "field_coverage",
+              "score": 1.0,
+              "present": [
+                "research_question",
+                "data",
+                "method",
+                "findings",
+                "limitations"
+              ],
+              "missing": [],
+              "detail": "5/5 required fields quoted from the paper"
+            },
+            "slots": {
+              "metric": "slot_fill",
+              "score": 0.5526,
+              "filled": 42,
+              "total": 76,
+              "detail": "42/76 purpose/method/result/conclusion slots carry a quoted sentence"
+            },
+            "traceability": {
+              "metric": "anchor_resolution",
+              "score": 1.0,
+              "resolved": 91,
+              "with_page": 91,
+              "with_exact_lines": 91,
+              "total": 91,
+              "detail": "91/91 quotes found verbatim; 91/91 also land on the claimed page inside the claimed lines"
+            },
+            "usable": {
+              "metric": "reuse_readiness",
+              "score": 1.0,
+              "stable_anchor_ids": true,
+              "labelled_points": true,
+              "field_table": true,
+              "points_anchored": 35,
+              "total_points": 35,
+              "detail": "ids stable, points labelled and anchored, field table present"
+            }
+          },
+          "overall": 0.9075
+        }
+      },
+      "delta": 0.8157
+    }
+  ],
+  "note": "Same PDF, same extractor, same scorer. Baseline is a template summarizer standing in for a general agent; skill is this pipeline."
+}

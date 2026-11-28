@@ -1,0 +1,772 @@
+{
+  "schema": "paper-notes/v1",
+  "generator": {
+    "name": "paper-notes",
+    "version": "1.0.0"
+  },
+  "source": {
+    "path": "corpus/attention.pdf",
+    "title": "Attention Is All You Need",
+    "pages": 15,
+    "backend": "pymupdf",
+    "body_font_size": 10.0,
+    "case_id": ""
+  },
+  "sections": [
+    {
+      "section_id": "S0",
+      "number": "",
+      "title": "Front matter",
+      "level": 0,
+      "page_start": 1,
+      "page_end": 1,
+      "kind": "front",
+      "parent": "",
+      "children": [
+        "S_abstract",
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "paragraph_count": 7,
+      "word_count": 71,
+      "slots": {
+        "purpose": {
+          "status": "not_reported",
+          "value": "",
+          "anchor": null
+        },
+        "method": {
+          "status": "not_reported",
+          "value": "",
+          "anchor": null
+        },
+        "result": {
+          "status": "not_reported",
+          "value": "",
+          "anchor": null
+        },
+        "conclusion": {
+          "status": "not_reported",
+          "value": "",
+          "anchor": null
+        },
+        "topic": {
+          "status": "topic_sentence",
+          "note": "opening sentence of the section: its stated topic, not a purpose/method/result/conclusion slot",
+          "value": "Provided proper attribution is provided, Google hereby grants permission to reproduce the tables and figures in this paper solely for use in journalistic or Attention Is All You Need",
+          "paragraph": "S0.P1",
+          "page": 1,
+          "anchor": "A0006"
+        }
+      }
+    },
+    {
+      "section_id": "S_abstract",
+      "number": "",
+      "title": "Abstract",
+      "level": 1,
+      "page_start": 1,
+      "page_end": 1,
+      "kind": "abstract",
+      "parent": "",
+      "children": [],
+      "paragraph_count": 3,
+      "word_count": 322,
+      "slots": {
+        "purpose": {
+          "status": "quoted",
+          "value": "We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely.",
+          "paragraph": "S_abstract.P1",
+          "page": 1,
+          "anchor": "A0007"
+        },
+        "method": {
+          "status": "quoted",
+          "value": "On the WMT 2014 English-to-French translation task, our model establishes a new single-model state-of-the-art BLEU score of 41.8 after training for 3.5 days on eight GPUs, a small fraction of the training costs of the best models from the literature.",
+          "paragraph": "S_abstract.P1",
+          "page": 1,
+          "anchor": "A0008"
+        },
+        "result": {
+          "status": "quoted",
+          "value": "Our model achieves 28.4 BLEU on the WMT 2014 English- to-German translation task, improving over the existing best results, including ensembles, by over 2 BLEU.",
+          "paragraph": "S_abstract.P1",
+          "page": 1,
+          "anchor": "A0009"
+        },
+        "conclusion": {
+          "status": "quoted",
+          "value": "We show that the Transformer generalizes well to other tasks by applying it successfully to English constituency parsing both with large and limited training data.",
+          "paragraph": "S_abstract.P1",
+          "page": 1,
+          "anchor": "A0010"
+        }
+      }
+    },
+    {
+      "section_id": "S1",
+      "number": "1",
+      "title": "Introduction",
+      "level": 1,
+      "page_start": 2,
+      "page_end": 2,
+      "kind": "body",
+      "parent": "",
+      "children": [],
+      "paragraph_count": 1,
+      "word_count": 278,
+      "slots": {
+        "purpose": {
+          "status": "quoted",
+          "value": "In this work we propose the Transformer, a model architecture eschewing recurrence and instead relying entirely on an attention mechanism to draw global dependencies between input and output.",
+          "paragraph": "S1.P1",
+          "page": 2,
+          "anchor": "A0011"
+        },
+        "method": {
+          "status": "quoted",
+          "value": "In this work we propose the Transformer, a model architecture eschewing recurrence and instead relying entirely on an attention mechanism to draw global dependencies between input and output.",
+          "paragraph": "S1.P1",
+          "page": 2,
+          "anchor": "A0012"
+        },
+        "result": {
+          "status": "quoted",
+          "value": "Recent work has achieved significant improvements in computational efficiency through factorization tricks [21] and conditional computation [32], while also improving model performance in case of the latter.",
+          "paragraph": "S1.P1",
+          "page": 2,
+          "anchor": "A0013"
+        },
+        "conclusion": {
+          "status": "not_reported",
+          "value": "",
+          "anchor": null
+        }
+      }
+    },
+    {
+      "section_id": "S2",
+      "number": "2",
+      "title": "Background",
+      "level": 1,
+      "page_start": 2,
+      "page_end": 2,
+      "kind": "body",
+      "parent": "",
+      "children": [],
+      "paragraph_count": 1,
+      "word_count": 260,
+      "slots": {
+        "purpose": {
+          "status": "quoted",
+          "value": "The goal of reducing sequential computation also forms the foundation of the Extended Neural GPU [16], ByteNet [18] and ConvS2S [9], all of which use convolutional neural networks as basic building block, computing hidden representations in parallel for all input and output positions.",
+          "paragraph": "S2.P1",
+          "page": 2,
+          "anchor": "A0014"
+        },
+        "method": {
+          "status": "quoted",
+          "value": "To the best of our knowledge, however, the Transformer is the first transduction model relying entirely on self-attention to compute representations of its input and output without using sequence- aligned RNNs or convolution.",
+          "paragraph": "S2.P1",
+          "page": 2,
+          "anchor": "A0015"
+        },
+        "result": {
+          "status": "quoted",
+          "value": "End-to-end memory networks are based on a recurrent attention mechanism instead of sequence- aligned recurrence and have been shown to perform well on simple-language question answering and language modeling tasks [34].",
+          "paragraph": "S2.P1",
+          "page": 2,
+          "anchor": "A0016"
+        },
+        "conclusion": {
+          "status": "not_reported",
+          "value": "",
+          "anchor": null
+        }
+      }
+    },
+    {
+      "section_id": "S3",
+      "number": "3",
+      "title": "Model Architecture",
+      "level": 1,
+      "page_start": 2,
+      "page_end": 3,
+      "kind": "body",
+      "parent": "",
+      "children": [
+        "S3.1",
+        "S3.2",
+        "S3.3",
+        "S3.4",
+        "S3.5"
+      ],
+      "paragraph_count": 2,
+      "word_count": 108,
+      "slots": {
+        "purpose": {
+          "status": "not_reported",
+          "value": "",
+          "anchor": null
+        },
+        "method": {
+          "status": "quoted",
+          "value": "At each step the model is auto-regressive [10], consuming the previously generated symbols as additional input when generating the next. 2",
+          "paragraph": "S3.P1",
+          "page": 2,
+          "anchor": "A0017"
+        },
+        "result": {
+          "status": "quoted",
+          "value": "The Transformer follows this overall architecture using stacked self-attention and point-wise, fully connected layers for both the encoder and decoder, shown in the left and right halves of Figure 1, respectively.",
+          "paragraph": "S3.P2",
+          "page": 3,
+          "anchor": "A0018"
+        },
+        "conclusion": {
+          "status": "not_reported",
+          "value": "",
+          "anchor": null
+        }
+      }
+    },
+    {
+      "section_id": "S3.1",
+      "number": "3.1",
+      "title": "Encoder and Decoder Stacks",
+      "level": 2,
+      "page_start": 3,
+      "page_end": 3,
+      "kind": "body",
+      "parent": "S3",
+      "children": [],
+      "paragraph_count": 3,
+      "word_count": 209,
+      "slots": {
+        "purpose": {
+          "status": "not_reported",
+          "value": "",
+          "anchor": null
+        },
+        "method": {
+          "status": "quoted",
+          "value": "To facilitate these residual connections, all sub-layers in the model, as well as the embedding layers, produce outputs of dimension dmodel = 512.",
+          "paragraph": "S3.1.P2",
+          "page": 3,
+          "anchor": "A0019"
+        },
+        "result": {
+          "status": "not_reported",
+          "value": "",
+          "anchor": null
+        },
+        "conclusion": {
+          "status": "not_reported",
+          "value": "",
+          "anchor": null
+        }
+      }
+    }
+  ],
+  "brief": {
+    "fields": [
+      {
+        "key": "research_question",
+        "label": "Research question / objective",
+        "status": "quoted",
+        "value": "In this work we propose the Transformer, a model architecture eschewing recurrence and instead relying entirely on an attention mechanism to draw global dependencies between input and output.",
+        "section": "S1",
+        "page": 2,
+        "anchor": "A0001",
+        "note": "What the paper sets out to establish, in the paper's own words."
+      },
+      {
+        "key": "data",
+        "label": "Data / materials",
+        "status": "quoted",
+        "value": "For English-French, we used the significantly larger WMT 2014 English-French dataset consisting of 36M sentences and split tokens into a 32000 word-piece vocabulary [38].",
+        "section": "S5.1",
+        "page": 7,
+        "anchor": "A0002",
+        "note": "Corpora, datasets, samples or inputs, with their sizes where stated."
+      },
+      {
+        "key": "method",
+        "label": "Method and conditions",
+        "status": "quoted",
+        "value": "We trained the base models for a total of 100,000 steps or 12 hours.",
+        "section": "S5.2",
+        "page": 7,
+        "anchor": "A0003",
+        "note": "The mechanism plus the setting it was run under: hardware, schedule, hyper-parameters."
+      },
+      {
+        "key": "findings",
+        "label": "Main findings",
+        "status": "quoted",
+        "value": "On the WMT 2014 English-to-French translation task, our big model achieves a BLEU score of 41.0, outperforming all of the previously published single models, at less than 1/4 the training cost of the previous state-of-the-art model.",
+        "section": "S6.1",
+        "page": 8,
+        "anchor": "A0004",
+        "note": "The headline result with its number, since a result without its value is not checkable."
+      },
+      {
+        "key": "limitations",
+        "label": "Limitations and scope conditions",
+        "status": "quoted",
+        "value": "To improve computational performance for tasks involving very long sequences, self-attention could be restricted to considering only a neighborhood of size r in the input sequence centered around the respective output position.",
+        "section": "S4",
+        "page": 7,
+        "anchor": "A0005",
+        "note": "What the claim does not cover, or the precondition that makes it hold."
+      }
+    ],
+    "captions": [
+      {
+        "label": "Figure 1",
+        "kind": "figure",
+        "page": 3,
+        "section": "S3",
+        "text": "Figure 1: The Transformer - model architecture.",
+        "anchor": "A0006"
+      },
+      {
+        "label": "Figure 2",
+        "kind": "figure",
+        "page": 4,
+        "section": "S3.2",
+        "text": "Figure 2: (left) Scaled Dot-Product Attention. (right) Multi-Head Attention consists of several",
+        "anchor": "A0007"
+      }
+    ]
+  },
+  "knowledge_points": [
+    {
+      "id": "K001",
+      "label": "Transformer",
+      "text": "We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely.",
+      "section": "S_abstract",
+      "page": 1,
+      "anchor": "A0020",
+      "has_quantity": false
+    },
+    {
+      "id": "K002",
+      "label": "Listing",
+      "text": "Listing order is random.",
+      "section": "S_abstract",
+      "page": 1,
+      "anchor": "A0021",
+      "has_quantity": false
+    },
+    {
+      "id": "K003",
+      "label": "Conference",
+      "text": "31st Conference on Neural Information Processing Systems (NIPS 2017), Long Beach, CA, USA. arXiv:1706.03762v7 [cs.CL] 2 Aug 2023",
+      "section": "S_abstract",
+      "page": 1,
+      "anchor": "A0022",
+      "has_quantity": false
+    },
+    {
+      "id": "K004",
+      "label": "Recurrent",
+      "text": "Recurrent neural networks, long short-term memory [13] and gated recurrent [7] neural networks in particular, have been firmly established as state of the art approaches in sequence modeling and transduction problems such as language modeling and machine translation [35, 2, 5].",
+      "section": "S1",
+      "page": 2,
+      "anchor": "A0023",
+      "has_quantity": false
+    },
+    {
+      "id": "K005",
+      "label": "Extended Neural GPU",
+      "text": "The goal of reducing sequential computation also forms the foundation of the Extended Neural GPU [16], ByteNet [18] and ConvS2S [9], all of which use convolutional neural networks as basic building block, computing hidden representations in parallel for all input and output positions.",
+      "section": "S2",
+      "page": 2,
+      "anchor": "A0024",
+      "has_quantity": false
+    },
+    {
+      "id": "K006",
+      "label": "Most",
+      "text": "Most competitive neural sequence transduction models have an encoder-decoder structure [5, 2, 35].",
+      "section": "S3",
+      "page": 2,
+      "anchor": "A0025",
+      "has_quantity": false
+    }
+  ],
+  "anchors": [
+    {
+      "id": "A0001",
+      "kind": "field",
+      "section": "S1",
+      "paragraph": "S1.P1",
+      "page": 2,
+      "lines": [
+        75,
+        76
+      ],
+      "quote": "In this work we propose the Transformer, a model architecture eschewing recurrence and instead relying entirely on an attention mechanism to draw global dependencies between input and output.",
+      "quote_sha256": "2eb04de4a153466f",
+      "label": ""
+    },
+    {
+      "id": "A0002",
+      "kind": "field",
+      "section": "S5.1",
+      "paragraph": "S5.1.P1",
+      "page": 7,
+      "lines": [
+        324,
+        326
+      ],
+      "quote": "For English-French, we used the significantly larger WMT 2014 English-French dataset consisting of 36M sentences and split tokens into a 32000 word-piece vocabulary [38].",
+      "quote_sha256": "00fde49308417b63",
+      "label": ""
+    },
+    {
+      "id": "A0003",
+      "kind": "field",
+      "section": "S5.2",
+      "paragraph": "S5.2.P1",
+      "page": 7,
+      "lines": [
+        332,
+        333
+      ],
+      "quote": "We trained the base models for a total of 100,000 steps or 12 hours.",
+      "quote_sha256": "9d1c392f169c9667",
+      "label": ""
+    },
+    {
+      "id": "A0004",
+      "kind": "field",
+      "section": "S6.1",
+      "paragraph": "S6.1.P1",
+      "page": 8,
+      "lines": [
+        418,
+        420
+      ],
+      "quote": "On the WMT 2014 English-to-French translation task, our big model achieves a BLEU score of 41.0, outperforming all of the previously published single models, at less than 1/4 the training cost of the previous state-of-the-art model.",
+      "quote_sha256": "0ccf948634412a9b",
+      "label": ""
+    },
+    {
+      "id": "A0005",
+      "kind": "field",
+      "section": "S4",
+      "paragraph": "S4.P2",
+      "page": 7,
+      "lines": [
+        301,
+        303
+      ],
+      "quote": "To improve computational performance for tasks involving very long sequences, self-attention could be restricted to considering only a neighborhood of size r in the input sequence centered around the respective output position.",
+      "quote_sha256": "1b88a8968f149f5d",
+      "label": ""
+    },
+    {
+      "id": "A0006",
+      "kind": "section_slot",
+      "section": "S0",
+      "paragraph": "S0.P1",
+      "page": 1,
+      "lines": [
+        0,
+        2
+      ],
+      "quote": "Provided proper attribution is provided, Google hereby grants permission to reproduce the tables and figures in this paper solely for use in journalistic or Attention Is All You Need",
+      "quote_sha256": "71c3ed73772edb1b",
+      "label": "topic"
+    },
+    {
+      "id": "A0007",
+      "kind": "section_slot",
+      "section": "S_abstract",
+      "paragraph": "S_abstract.P1",
+      "page": 1,
+      "lines": [
+        31,
+        33
+      ],
+      "quote": "We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely.",
+      "quote_sha256": "f6f3b2f6c6546c0d",
+      "label": "purpose"
+    },
+    {
+      "id": "A0008",
+      "kind": "section_slot",
+      "section": "S_abstract",
+      "paragraph": "S_abstract.P1",
+      "page": 1,
+      "lines": [
+        37,
+        40
+      ],
+      "quote": "On the WMT 2014 English-to-French translation task, our model establishes a new single-model state-of-the-art BLEU score of 41.8 after training for 3.5 days on eight GPUs, a small fraction of the training costs of the best models from the literature.",
+      "quote_sha256": "b0020fd58e841420",
+      "label": "method"
+    },
+    {
+      "id": "A0009",
+      "kind": "section_slot",
+      "section": "S_abstract",
+      "paragraph": "S_abstract.P1",
+      "page": 1,
+      "lines": [
+        35,
+        37
+      ],
+      "quote": "Our model achieves 28.4 BLEU on the WMT 2014 English- to-German translation task, improving over the existing best results, including ensembles, by over 2 BLEU.",
+      "quote_sha256": "fba5e1d06e2520df",
+      "label": "result"
+    },
+    {
+      "id": "A0010",
+      "kind": "section_slot",
+      "section": "S_abstract",
+      "paragraph": "S_abstract.P1",
+      "page": 1,
+      "lines": [
+        40,
+        42
+      ],
+      "quote": "We show that the Transformer generalizes well to other tasks by applying it successfully to English constituency parsing both with large and limited training data.",
+      "quote_sha256": "58cefc111c7efe1b",
+      "label": "conclusion"
+    },
+    {
+      "id": "A0011",
+      "kind": "section_slot",
+      "section": "S1",
+      "paragraph": "S1.P1",
+      "page": 2,
+      "lines": [
+        75,
+        76
+      ],
+      "quote": "In this work we propose the Transformer, a model architecture eschewing recurrence and instead relying entirely on an attention mechanism to draw global dependencies between input and output.",
+      "quote_sha256": "2eb04de4a153466f",
+      "label": "purpose"
+    },
+    {
+      "id": "A0012",
+      "kind": "section_slot",
+      "section": "S1",
+      "paragraph": "S1.P1",
+      "page": 2,
+      "lines": [
+        75,
+        76
+      ],
+      "quote": "In this work we propose the Transformer, a model architecture eschewing recurrence and instead relying entirely on an attention mechanism to draw global dependencies between input and output.",
+      "quote_sha256": "2eb04de4a153466f",
+      "label": "method"
+    },
+    {
+      "id": "A0013",
+      "kind": "section_slot",
+      "section": "S1",
+      "paragraph": "S1.P1",
+      "page": 2,
+      "lines": [
+        67,
+        69
+      ],
+      "quote": "Recent work has achieved significant improvements in computational efficiency through factorization tricks [21] and conditional computation [32], while also improving model performance in case of the latter.",
+      "quote_sha256": "95cc74c6db088073",
+      "label": "result"
+    },
+    {
+      "id": "A0014",
+      "kind": "section_slot",
+      "section": "S2",
+      "paragraph": "S2.P1",
+      "page": 2,
+      "lines": [
+        81,
+        83
+      ],
+      "quote": "The goal of reducing sequential computation also forms the foundation of the Extended Neural GPU [16], ByteNet [18] and ConvS2S [9], all of which use convolutional neural networks as basic building block, computing hidden representations in parallel for all input and output positions.",
+      "quote_sha256": "5d86c33a38022060",
+      "label": "purpose"
+    },
+    {
+      "id": "A0015",
+      "kind": "section_slot",
+      "section": "S2",
+      "paragraph": "S2.P1",
+      "page": 2,
+      "lines": [
+        97,
+        99
+      ],
+      "quote": "To the best of our knowledge, however, the Transformer is the first transduction model relying entirely on self-attention to compute representations of its input and output without using sequence- aligned RNNs or convolution.",
+      "quote_sha256": "c1f1f93bc1e69353",
+      "label": "method"
+    },
+    {
+      "id": "A0016",
+      "kind": "section_slot",
+      "section": "S2",
+      "paragraph": "S2.P1",
+      "page": 2,
+      "lines": [
+        94,
+        96
+      ],
+      "quote": "End-to-end memory networks are based on a recurrent attention mechanism instead of sequence- aligned recurrence and have been shown to perform well on simple-language question answering and language modeling tasks [34].",
+      "quote_sha256": "d9e157d167662077",
+      "label": "result"
+    },
+    {
+      "id": "A0017",
+      "kind": "section_slot",
+      "section": "S3",
+      "paragraph": "S3.P1",
+      "page": 2,
+      "lines": [
+        106,
+        108
+      ],
+      "quote": "At each step the model is auto-regressive [10], consuming the previously generated symbols as additional input when generating the next. 2",
+      "quote_sha256": "bbac54785e41ffc1",
+      "label": "method"
+    },
+    {
+      "id": "A0018",
+      "kind": "section_slot",
+      "section": "S3",
+      "paragraph": "S3.P2",
+      "page": 3,
+      "lines": [
+        110,
+        112
+      ],
+      "quote": "The Transformer follows this overall architecture using stacked self-attention and point-wise, fully connected layers for both the encoder and decoder, shown in the left and right halves of Figure 1, respectively.",
+      "quote_sha256": "6cf98d116ad2cdff",
+      "label": "result"
+    },
+    {
+      "id": "A0019",
+      "kind": "section_slot",
+      "section": "S3.1",
+      "paragraph": "S3.1.P2",
+      "page": 3,
+      "lines": [
+        121,
+        122
+      ],
+      "quote": "To facilitate these residual connections, all sub-layers in the model, as well as the embedding layers, produce outputs of dimension dmodel = 512.",
+      "quote_sha256": "f0d0aeeaf87ce710",
+      "label": "method"
+    },
+    {
+      "id": "A0020",
+      "kind": "knowledge",
+      "section": "S_abstract",
+      "paragraph": "S_abstract.P1",
+      "page": 1,
+      "lines": [
+        31,
+        33
+      ],
+      "quote": "We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely.",
+      "quote_sha256": "f6f3b2f6c6546c0d",
+      "label": "Transformer"
+    },
+    {
+      "id": "A0021",
+      "kind": "knowledge",
+      "section": "S_abstract",
+      "paragraph": "S_abstract.P2",
+      "page": 1,
+      "lines": [
+        43,
+        43
+      ],
+      "quote": "Listing order is random.",
+      "quote_sha256": "6bd3e309e607d0e3",
+      "label": "Listing"
+    },
+    {
+      "id": "A0022",
+      "kind": "knowledge",
+      "section": "S_abstract",
+      "paragraph": "S_abstract.P3",
+      "page": 1,
+      "lines": [
+        54,
+        55
+      ],
+      "quote": "31st Conference on Neural Information Processing Systems (NIPS 2017), Long Beach, CA, USA. arXiv:1706.03762v7 [cs.CL] 2 Aug 2023",
+      "quote_sha256": "c75e169944658a44",
+      "label": "Conference"
+    },
+    {
+      "id": "A0023",
+      "kind": "knowledge",
+      "section": "S1",
+      "paragraph": "S1.P1",
+      "page": 2,
+      "lines": [
+        58,
+        60
+      ],
+      "quote": "Recurrent neural networks, long short-term memory [13] and gated recurrent [7] neural networks in particular, have been firmly established as state of the art approaches in sequence modeling and transduction problems such as language modeling and machine translation [35, 2, 5].",
+      "quote_sha256": "1badf768b06c0c18",
+      "label": "Recurrent"
+    },
+    {
+      "id": "A0024",
+      "kind": "knowledge",
+      "section": "S2",
+      "paragraph": "S2.P1",
+      "page": 2,
+      "lines": [
+        81,
+        83
+      ],
+      "quote": "The goal of reducing sequential computation also forms the foundation of the Extended Neural GPU [16], ByteNet [18] and ConvS2S [9], all of which use convolutional neural networks as basic building block, computing hidden representations in parallel for all input and output positions.",
+      "quote_sha256": "5d86c33a38022060",
+      "label": "Extended Neural GPU"
+    },
+    {
+      "id": "A0025",
+      "kind": "knowledge",
+      "section": "S3",
+      "paragraph": "S3.P1",
+      "page": 2,
+      "lines": [
+        103,
+        103
+      ],
+      "quote": "Most competitive neural sequence transduction models have an encoder-decoder structure [5, 2, 35].",
+      "quote_sha256": "b5a0eaa7c93582e6",
+      "label": "Most"
+    }
+  ],
+  "verification": {
+    "anchors_total": 25,
+    "by_status": {
+      "verified": 25
+    },
+    "verified_ratio": 1.0
+  },
+  "uncertainty": [
+    "two-column layout detected; reading order rebuilt by gutter.",
+    "two-column pages: reading order was rebuilt from the gutter, so a few paragraphs may interleave; anchors stay checkable because they quote verbatim text"
+  ],
+  "contract": {
+    "ok": true,
+    "violations": []
+  },
+  "example_notice": "ILLUSTRATIVE EXCERPT, not a case result: the first six sections, five field-card entries, six knowledge points and two captions of a real run on arXiv:1706.03762, with anchor ids renumbered. Every quote is verbatim from that paper and each anchor was verified."
+}
