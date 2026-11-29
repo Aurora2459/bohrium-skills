@@ -25,6 +25,7 @@ from .brief import build_brief, build_points, build_section_notes
 from .contract import validate_notes
 from .extract import ExtractError, extract
 from .outline import build as build_outline
+from .audit import build_audit
 from .render import render_markdown
 
 STATUS_OK = "success"
@@ -205,6 +206,11 @@ def run(pdf: str, out_dir: str, case_path: str | None, log_path: str | None) -> 
         "uncertainty": _uncertainty(doc, verification, brief),
     }
 
+    audit = build_audit(payload, doc, verification)
+    payload["audit"] = audit
+    _write_json(os.path.join(out_dir, "audit.json"), audit)
+    log("self-audit: " + json.dumps(audit["summary"]))
+
     violations = validate_notes(payload)
     if violations:
         log("CONTRACT VIOLATIONS: " + "; ".join(violations[:5]))
@@ -242,7 +248,7 @@ def run(pdf: str, out_dir: str, case_path: str | None, log_path: str | None) -> 
         "detail": (f"{len(notes)} sections, {len(points)} knowledge points, "
                    f"{verified} verified anchors of {verification['anchors_total']}"
                    + ("" if status == STATUS_OK else " -- " + "; ".join(reasons))),
-        "outputs": ["notes.json", "notes.md", "anchors.json"],
+        "outputs": ["notes.json", "notes.md", "anchors.json", "audit.json"],
     }
 
     envelope = _result_envelope(case, doc_path, result, started, log)

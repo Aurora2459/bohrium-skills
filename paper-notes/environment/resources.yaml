@@ -1,0 +1,45 @@
+# Resource entry point. Bundled files are relative to this directory.
+schema: paper-notes/resources/v1
+skill:
+  name: paper-notes
+  entrypoint: scripts/paper_notes.py
+  version: 1.0.0
+runtime:
+  python: '>=3.10'
+  packages:
+    - name: pymupdf
+      version: '>=1.24'
+      why: PDF text, geometry and font signal
+  optional_packages:
+    - name: pdftotext
+      version: any
+      why: second backend; without it an unreadable PDF is refused, not half-read
+inputs:
+  case:
+    path: /input/case.json
+    keys: [case_id, id, pdf_path, paper_pdf, pdf, input_pdf, task, prompt]
+    note: unknown keys are ignored; the pdf is also discovered under $PAPER_INPUT_DIR, /app/input, /input, ./input
+  task:
+    path: /input/task.md
+    note: read by the operator; the pipeline does not parse it
+outputs:
+  directory: /app/output
+  files:
+    - name: notes.json
+      what: structured notes, the primary result
+    - name: notes.md
+      what: the same notes as readable markdown
+    - name: anchors.json
+      what: every anchor with page, line range, verbatim quote and verdict
+    - name: result.json
+      what: status, reason, coverage, evidence, uncertainty, case_id
+    - name: run.log
+      what: ordered log of the run, including every refusal
+layout:
+  bundled_files_relative_to: environment/
+  skill_root: ..
+limits:
+  text_files_max: 50
+  file_bytes_max: 512000
+  total_bytes_max: 2097152
+  symlinks: none

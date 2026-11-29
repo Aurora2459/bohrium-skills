@@ -20,8 +20,8 @@ PyMuPDF cannot open is reported as unreadable rather than silently half-read.
 
     python3 scripts/paper_notes.py --pdf PAPER.pdf --out OUT_DIR [--case case.json]
 
-Writes `notes.md`, `notes.json`, `anchors.json`, `result.json`, `run.log` into
-OUT_DIR. Read `OUT_DIR/result.json` first: `status` is `success`, `partial`,
+Writes `notes.md`, `notes.json`, `anchors.json`, `audit.json`, `result.json`,
+`run.log` into OUT_DIR. Read `OUT_DIR/result.json` first: `status` is `success`, `partial`,
 `refused` or `failed`, and `uncertainty[]` lists everything you must know before
 quoting the notes.
 
@@ -34,6 +34,7 @@ quoting the notes.
 | scripts/score.py | score a notes file against the paper |
 | scripts/compare.py | run baseline and skill on the same papers, print the gap |
 | scripts/pn/ | the pipeline: extract, outline, brief, anchors, render, contract |
+| environment/resources.yaml | the runtime contract: inputs, outputs, entrypoint, limits |
 | references/field-dictionary.md | every output key, with its meaning |
 | references/method.md | how each property is enforced, and how it is checked |
 | references/example.md | one worked call, input to output |

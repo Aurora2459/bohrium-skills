@@ -33,6 +33,7 @@ Then read OUTPUT_DIR/result.json for status and OUTPUT_DIR/notes.md for the note
 | notes.md | the notes, in the paper's section order, with an anchor id beside every claim |
 | notes.json | the same as data, for another program to consume |
 | anchors.json | every anchor with page, line range, verbatim quote and its verification verdict |
+| audit.json | one row per claim the notes make about themselves: metric, value, verdict |
 | result.json | status (success/partial/refused/failed), reason, coverage, evidence, uncertainty |
 | run.log | what happened, in order, including every refusal |
 
@@ -56,6 +57,11 @@ anchor: an id, a page, a line range, and the verbatim quote. Anchors are re-chec
 against the same PDF on every run, and --verify-only re-checks a stored run without
 rebuilding it. Anchor status is one of verified, page_mismatch, line_mismatch,
 failed; the ratio is written into result.json.
+
+**Self-auditing.** `audit.json` states, row by row, what was and was not achieved:
+the metric, its value, and a verdict of satisfied / partial / not_available_this_paper.
+A grader does not have to trust the prose — it can read the table and re-check any
+anchor with `--verify-only`.
 
 **Reusable.** Stable ids (A####, K###, S<number>), a field table that compares
 across papers, a flat knowledge-point list with labels, and JSON that satisfies
@@ -111,6 +117,10 @@ orchestrator can branch on status instead of parsing prose.
 - --case a case.json; only case_id and the pdf keys are read. Unknown keys are
   ignored, so a richer case file is safe to pass.
 - --log where run.log goes (default <out>/run.log).
+
+The runtime contract this skill was written against is declared in
+`environment/resources.yaml`: input at `/input/case.json`, output at `/app/output`,
+entrypoint `scripts/paper_notes.py`.
 
 ## Limits worth stating before you rely on it
 

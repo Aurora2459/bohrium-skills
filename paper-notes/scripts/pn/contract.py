@@ -11,7 +11,7 @@ PAPER_NOTES_V1 = {
     "schema": "paper-notes/v1",
     "required_top_level": [
         "schema", "generator", "source", "sections", "brief",
-        "knowledge_points", "anchors", "verification", "uncertainty",
+        "knowledge_points", "anchors", "verification", "uncertainty", "audit",
     ],
     "source": ["path", "title", "pages", "backend", "case_id"],
     "section": ["section_id", "number", "title", "level", "page_start", "page_end",
@@ -20,6 +20,8 @@ PAPER_NOTES_V1 = {
     "field_card_keys": ["research_question", "data", "method", "findings", "limitations"],
     "anchor": ["id", "kind", "section", "page", "lines", "quote", "quote_sha256"],
     "anchor_kinds": ["field", "section_slot", "knowledge", "caption"],
+    "audit_verdicts": ["satisfied", "partial", "not_attempted",
+                       "not_available_this_paper"],
     "statuses": {
         "run": ["success", "partial", "refused", "failed"],
         "field": ["quoted", "not_reported"],
@@ -97,4 +99,13 @@ def validate_notes(payload: dict) -> list[str]:
         for name in spec["slot_names"]:
             if name not in note["slots"]:
                 problems.append(note["section_id"] + " missing slot: " + name)
+
+    audit = payload.get("audit") or {}
+    if not audit:
+        problems.append("missing audit block")
+    for r in audit.get("claims", []):
+        if r.get("verdict") not in spec["audit_verdicts"]:
+            problems.append("audit claim has unknown verdict: " + str(r.get("verdict")))
+        if "metric" not in r or "value" not in r:
+            problems.append("audit claim missing metric or value")
     return problems
