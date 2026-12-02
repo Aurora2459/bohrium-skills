@@ -1,0 +1,69 @@
+# Resource entry point. Bundled files are relative to this directory.
+schema: citation-ledger/resources/v1
+skill:
+  name: citation-ledger
+  entrypoint: ../scripts/citation_ledger.py
+  version: 1.0.0
+runtime:
+  python: '>=3.10'
+  packages: []
+  standard_library_only: true
+  optional_executables:
+    - name: soffice-or-libreoffice
+      discovery: PATH
+      why: actual DOCX-to-PDF rendering; absence is reported as preview unavailable
+    - name: pdftoppm
+      discovery: PATH
+      why: actual first-page PDF-to-PNG preview; absence is reported
+  network:
+    required_for_offline_workflow: false
+    required_for_online_verification: true
+    endpoint: https://api.crossref.org/works
+    behavior: actual responses and errors are recorded; no cached success is assumed
+inputs:
+  case:
+    path: /input/case.json
+    keys: [case_id, id, manuscript, manuscript_path, draft, draft_path, document, library, libraries, bibliography, bibliography_path, references, output_contract]
+  task:
+    path: /input/task.md
+    note: read by the Agent before selecting semantic operations
+  discovery:
+    root: /input
+    override: explicit --manuscript and repeated --library paths
+  supported_manuscripts:
+    text: [.md, .markdown, .txt, .html, .tex]
+    office: [.docx]
+  supported_libraries: [.bib, .ris, .enw, .endnote, .txt]
+outputs:
+  directory: /app/output
+  required:
+    - result.json
+    - manuscript.*
+    - manuscript.txt
+    - references.bib
+    - references.ris
+    - references.enw
+    - references-by-style.md
+    - citation-map.json
+    - merge-log.json
+    - records.json
+    - verification.json
+    - changes.json
+    - changes.diff
+    - audit.json
+    - run.log
+    - input_snapshot/
+  office_previews:
+    - manuscript.pdf
+    - manuscript-preview.png
+    note: emitted only when actual renderer succeeds; not fabricated when unavailable
+layout:
+  bundled_files_relative_to: environment/
+limits:
+  text_files_max: 50
+  file_bytes_max: 512000
+  total_bytes_max: 2097152
+  symlinks: none
+selftest:
+  entrypoint: ../tests/selftest.py
+  network_claimed: false

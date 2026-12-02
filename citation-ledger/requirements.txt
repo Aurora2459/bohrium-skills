@@ -1,0 +1,2 @@
+# Python >=3.10 standard library only; no pip packages are required.
+# Optional external executables for real previews are declared in environment/resources.yaml.
