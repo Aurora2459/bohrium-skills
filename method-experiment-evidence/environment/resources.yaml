@@ -1,0 +1,37 @@
+# Resource entry point. Bundled files are relative to this directory.
+schema: method-experiment-evidence/resources/v1
+skill:
+  name: method-experiment-evidence
+  entrypoint: SKILL.md
+  version: 1.0.0
+runtime:
+  python: '>=3.10'
+  packages: []
+  optional_tools:
+    - name: pdftotext
+      why: deterministic PDF text-layer extraction; otherwise use the provided PDF tool and save text for audit
+inputs:
+  case: /input/case.json
+  task: /input/task.md
+  materials: /input
+outputs:
+  directory: /app/output
+  files:
+    - methods_and_experiments.md
+    - evidence.json
+    - questions.md
+    - source-index.json
+    - validation.json
+    - result.json
+layout:
+  bundled_files_relative_to: environment/
+  skill_root: ..
+limits:
+  text_files_max: 50
+  file_bytes_max: 512000
+  total_bytes_max: 2097152
+  symlinks: none
+maintenance:
+  scripts_use_python_standard_library_only: true
+  semantic_extraction_and_writing: agent
+  deterministic_index_and_audit: scripts/method_audit.py
